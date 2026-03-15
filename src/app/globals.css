@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Ultra-Premium Light Luxury Palette */
+  --ivory: #F9F7F2;
+  --pearl: #FFFFFF;
+  --xscents-gold: #C5A059;
+  --xscents-champagne: #E2D1B3;
+  --xscents-charcoal: #121212;
+  --xscents-bronze: #8E7341;
+
+  /* Senior-level Spacing & Glass */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(197, 160, 89, 0.1);
+  --section-spacing: clamp(5rem, 10vw, 12rem);
+
+  --font-playfair: 'Playfair Display', serif;
+  --font-outfit: 'Outfit', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--ivory);
+    color: var(--xscents-charcoal);
+    @apply antialiased;
+    font-feature-settings: "pkna" 1, "ss01" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-xscents-gold/10 shadow-sm;
+  }
+
+  .luxury-button {
+    @apply relative overflow-hidden px-8 py-4 bg-xscents-charcoal text-white text-[10px] font-bold tracking-[0.3em] uppercase transition-all duration-500 hover:bg-xscents-gold hover:translate-y-[-2px] hover:shadow-2xl active:translate-y-[0px];
+  }
+
+  .luxury-button::before {
+    content: '';
+    @apply absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-[-25deg] transition-all duration-1000;
+  }
+
+  .luxury-button:hover::before {
+    @apply left-[100%];
+  }
+
+  .editorial-underline {
+    @apply relative pb-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-xscents-gold after:transition-all after:duration-700 hover:after:w-full;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-outfit);
+}
+
+/* Custom selection */
+::selection {
+  background: rgba(201, 162, 39, 0.4);
+  color: var(--xscents-cream);
+}
+
+/* Smooth gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--xscents-gold) 0%, var(--xscents-amber) 50%, var(--xscents-copper) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(20, 20, 22, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Noise overlay for texture */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Shimmer animation for buttons */
+@keyframes shimmer-btn {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shimmer-btn {
+  background: linear-gradient(90deg,
+      var(--xscents-amber) 0%,
+      var(--xscents-gold) 25%,
+      var(--xscents-amber) 50%,
+      var(--xscents-gold) 75%,
+      var(--xscents-amber) 100%);
+  background-size: 200% auto;
+  animation: shimmer-btn 3s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--xscents-charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--xscents-amber);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--xscents-gold);
+}
+
+/* Luxury glow */
+.glow-amber {
+  box-shadow: 0 0 40px rgba(201, 162, 39, 0.15), 0 0 80px rgba(201, 162, 39, 0.05);
+}
+
+/* Perfume bottle hero animations */
+@keyframes bottle-open {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(-16px) rotate(-12deg);
+  }
+}
+
+@keyframes bottle-spray {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleY(0.4);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scaleY(1);
+  }
+}
+
+.animate-bottle-open {
+  animation: bottle-open 1.1s ease-out forwards;
+}
+
+.animate-bottle-spray {
+  animation: bottle-spray 1s ease-out forwards;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
